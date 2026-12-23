@@ -1,5 +1,7 @@
 extends Node3D
 
+# Protótipo inicial: mundo procedural leve para validar controles e colisões.
+
 const WORLD_SIZE := 400.0
 const GRID_STEPS := 80
 const GRID_SPACING := WORLD_SIZE / GRID_STEPS
