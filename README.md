@@ -20,7 +20,9 @@ Esta é uma base jogável inicial, não uma reprodução cartográfica fiel de C
 3. Execute a cena principal.
 
 ## APK Android
-Para exportar um APK é necessário configurar o template Android do Godot e o Android SDK/JDK. Ainda não há APK compilado neste commit.
+O repositório agora inclui `export_presets.cfg` e o workflow `.github/workflows/android-apk.yml`, que prepara Godot 4.3, templates de exportação, Java 17 e Android SDK e tenta gerar um APK de depuração.
+
+Para iniciar manualmente: abra a aba **Actions** do GitHub, escolha **Build Android APK** e use **Run workflow**. Se concluir com sucesso, baixe o artefato `ComodoroRural-Android-debug` na execução. O APK ainda não foi gerado ou testado nesta conversa; a execução do workflow precisa confirmar o resultado.
 
 ## Próximas etapas
 1. Validar a cena no Godot e corrigir erros.
