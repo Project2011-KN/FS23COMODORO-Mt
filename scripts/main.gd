@@ -168,13 +168,13 @@ func _create_trees() -> void:
 func _create_truck() -> void:
 	truck = CharacterBody3D.new()
 	truck.name = "PickupBrasileira"
-	truck.position = Vector3(3, _height(3, 18) + 1.0, 18)
+	truck.position = Vector3(3, _height(3, 18), 18)
 	add_child(truck)
 	var body_shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(2.1, 1.3, 4.3)
 	body_shape.shape = box
-	body_shape.position.y = 1.0
+	body_shape.position.y = 0.65
 	truck.add_child(body_shape)
 	_make_box(truck, "Chassi", Vector3(2.0, 0.55, 4.2), Vector3(0, 0.85, 0), Color(0.12, 0.24, 0.48))
 	_make_box(truck, "Cabine", Vector3(1.85, 1.05, 1.8), Vector3(0, 1.65, -0.55), Color(0.1, 0.32, 0.62))
@@ -253,8 +253,8 @@ func _physics_process(delta: float) -> void:
 	truck.velocity.y -= 9.8 * delta
 	truck.move_and_slide()
 	var ground := _height(truck.position.x, truck.position.z)
-	if truck.position.y < ground + 0.7:
-		truck.position.y = ground + 0.7
+	if truck.position.y < ground:
+		truck.position.y = ground
 		truck.velocity.y = 0.0
 	camera.global_position = camera.global_position.lerp(truck.global_position + truck.global_transform.basis * Vector3(0, 5.5, 10), delta * 4.0)
 	camera.look_at(truck.global_position + Vector3(0, 1.2, 0), Vector3.UP)
