@@ -1,0 +1,9 @@
+.godot/
+.import/
+.export/
+build/
+android/
+*.apk
+*.aab
+*.keystore
+*.jks
